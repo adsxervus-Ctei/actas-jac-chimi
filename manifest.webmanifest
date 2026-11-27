@@ -1,0 +1,15 @@
+{
+  "name": "Acta Comunal · Chimí",
+  "short_name": "Acta Comunal",
+  "description": "Registro de reuniones, firmas y actas en PDF para la Junta de Acción Comunal de Chimí.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f4",
+  "theme_color": "#14532d",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

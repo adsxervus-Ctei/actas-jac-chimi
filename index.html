@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acta Comunal · Chimí</title>
+<meta name="description" content="Registro de reuniones y generación de actas en PDF para la Junta de Acción Comunal de Chimí.">
+<meta name="theme-color" content="#14532d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --verde:#14532d; --verde2:#166534; --verdeC:#dcfce7; --tinta:#1c1917; --gris:#57534e; --grisC:#e7e5e4;
+  --fondo:#f5f5f4; --blanco:#fff; --ambar:#b45309; --ambarC:#fef3c7; --rojo:#b91c1c; --rojoC:#fee2e2;
+  --rad:12px; --sombra:0 1px 2px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.05);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif;background:var(--fondo);color:var(--tinta);font-size:16px;line-height:1.45;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header.barra{position:sticky;top:0;z-index:20;background:var(--verde);color:#fff;padding:10px 14px calc(10px);display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header.barra .tit{flex:1;min-width:0}
+header.barra h1{font-size:16px;margin:0;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.barra small{display:block;opacity:.85;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.barra button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:8px 10px;font-size:14px;cursor:pointer}
+#estadoGuardado{font-size:11px;opacity:.8}
+main{max-width:860px;margin:0 auto;padding:14px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid var(--grisC);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:8px 2px 9px;font-size:11px;color:var(--gris);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+nav.tabs button .ic{font-size:19px;line-height:1}
+nav.tabs button.on{color:var(--verde);font-weight:650}
+nav.tabs button.on .ic{transform:scale(1.08)}
+.card{background:var(--blanco);border-radius:var(--rad);box-shadow:var(--sombra);padding:14px;margin-bottom:14px}
+.card h2{font-size:17px;margin:0 0 10px}
+.card h3{font-size:15px;margin:0 0 6px}
+label{display:block;font-size:13px;font-weight:600;color:var(--gris);margin:10px 0 4px}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],input[type=url],input[type=password],select,textarea{
+  width:100%;font:inherit;padding:10px 11px;border:1px solid #d6d3d1;border-radius:10px;background:#fff;color:inherit}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #86efac;border-color:var(--verde2)}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:520px){.fila{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;background:var(--verde);color:#fff;text-decoration:none}
+.btn.sec{background:#fff;color:var(--verde);border:1.5px solid var(--verde)}
+.btn.peq{padding:6px 10px;font-size:13px}
+.btn.peligro{background:var(--rojo)}
+.btn.gris{background:var(--grisC);color:var(--tinta)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.acciones{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ayuda{background:var(--verdeC);border-radius:10px;padding:9px 11px;font-size:13.5px;color:#14532d;margin:8px 0}
+.alerta{background:var(--ambarC);border-radius:10px;padding:9px 11px;font-size:13.5px;color:#78350f;margin:8px 0}
+.error{background:var(--rojoC);border-radius:10px;padding:9px 11px;font-size:13.5px;color:#7f1d1d;margin:8px 0}
+.guia{font-size:13.5px;color:var(--gris);margin:2px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1.5px solid #d6d3d1;background:#fff;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer;color:var(--tinta)}
+.chip.on{background:var(--verde);border-color:var(--verde);color:#fff}
+.item{border:1px solid var(--grisC);border-radius:10px;padding:10px;margin:8px 0;background:#fafaf9}
+.item .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.item .cab b{font-size:15px}
+.meta{font-size:12.5px;color:var(--gris)}
+.firmaMini{height:34px;background:#fff;border:1px solid var(--grisC);border-radius:6px}
+.fotos{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.foto{position:relative;width:96px}
+.foto img{width:96px;height:96px;object-fit:cover;border-radius:8px;border:1px solid var(--grisC);display:block}
+.foto input{font-size:11px;padding:4px 6px;margin-top:3px;border-radius:6px}
+.foto button{position:absolute;top:3px;right:3px;background:rgba(0,0,0,.65);color:#fff;border:0;border-radius:999px;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1}
+details.tema{border:1px solid var(--grisC);border-radius:12px;margin:10px 0;background:#fff}
+details.tema>summary{list-style:none;padding:12px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:650}
+details.tema>summary::-webkit-details-marker{display:none}
+details.tema[open]>summary{border-bottom:1px solid var(--grisC)}
+details.tema .cuerpo{padding:4px 12px 12px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--grisC);color:var(--gris);white-space:nowrap}
+.badge.ok{background:var(--verdeC);color:var(--verde)}
+.badge.av{background:var(--ambarC);color:var(--ambar)}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--grisC)}
+.check:last-child{border-bottom:0}
+.check input[type=checkbox]{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--verde)}
+.check textarea{min-height:60px;margin-top:6px;font-size:14px}
+.lista-ver li{margin:3px 0}
+.vista{background:#fff;border:1px solid var(--grisC);border-radius:10px;padding:18px;font-family:Georgia,"Times New Roman",serif;font-size:14.5px;max-height:70vh;overflow:auto}
+.vista h4{text-align:center;margin:4px 0}
+.vista h5{margin:16px 0 6px;font-size:14px}
+.vista p{text-align:justify;margin:6px 0}
+.vista table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0}
+.vista td,.vista th{border:1px solid #a8a29e;padding:4px 6px;vertical-align:top;text-align:left}
+.vista th{background:#f5f5f4}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.modal .hoja{background:#fff;width:100%;max-width:640px;border-radius:16px 16px 0 0;padding:16px;max-height:94vh;overflow:auto}
+@media (min-width:700px){.modal{align-items:center}.modal .hoja{border-radius:16px}}
+canvas#lienzo{width:100%;height:210px;border:2px dashed #a8a29e;border-radius:10px;background:#fff;touch-action:none;display:block}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1c1917;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.ver{opacity:1}
+.oculto{display:none!important}
+.reloj{font-variant-numeric:tabular-nums}
+.contador{font-size:12px;color:var(--gris)}
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="tit">
+    <h1 id="hTitulo">Acta Comunal · Chimí</h1>
+    <small id="hSub">Sin reunión abierta</small>
+  </div>
+  <span id="estadoGuardado"></span>
+  <button id="btnMenu" aria-label="Menú">☰</button>
+</header>
+<main id="app"></main>
+<nav class="tabs" id="tabs">
+  <button data-tab="reunion" class="on"><span class="ic">📋</span>Reunión</button>
+  <button data-tab="asistentes"><span class="ic">👥</span>Asistentes</button>
+  <button data-tab="desarrollo"><span class="ic">🗣️</span>Desarrollo</button>
+  <button data-tab="compromisos"><span class="ic">✅</span>Compromisos</button>
+  <button data-tab="evidencias"><span class="ic">📷</span>Evidencias</button>
+  <button data-tab="acta"><span class="ic">📄</span>Acta</button>
+</nav>
+<div id="modal" class="modal oculto"><div class="hoja" id="modalHoja"></div></div>
+<div id="toast" class="toast"></div>
+<input type="file" id="archivoFoto" accept="image/*" class="oculto">
+<input type="file" id="archivoRespaldo" accept="application/json,.json" class="oculto">
+<script src="vendor/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
